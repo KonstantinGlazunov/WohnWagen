@@ -1,0 +1,14 @@
+.next
+node_modules
+out
+.agents
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env*
+!.env.example
+playwright-report
+test-results
+artifacts
+*.tsbuildinfo

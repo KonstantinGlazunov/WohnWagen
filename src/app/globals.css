@@ -1,0 +1,404 @@
+@import "tailwindcss";
+
+html,
+body {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0a0a;
+  color: #fafafa;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI,
+    Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+*::selection {
+  background: rgba(31, 134, 255, 0.22);
+}
+
+.wmh-display {
+  font-family: var(--font-display), ui-serif, Georgia, Cambria, "Times New Roman",
+    Times, serif;
+}
+
+.wmh-hero-enter {
+  animation: wmh-enter 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.wmh-hero-enter2 {
+  animation: wmh-enter 1100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.wmh-hero-enter3 {
+  animation: wmh-enter 1300ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes wmh-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+/* Inspired by ProgrammerSites: premium aurora + subtle grid mask */
+.wmh-hero-aurora {
+  background-size: 220% 220%;
+  animation: wmh-aurora-shift 10.5s ease-in-out infinite;
+}
+
+.wmh-hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-position: center center;
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.78), transparent 88%);
+  opacity: 0.18;
+}
+
+.wmh-hero-scan {
+  animation: wmh-scan-sweep 4.8s linear infinite;
+}
+
+.wmh-hero-pulse {
+  animation: wmh-pulse-glow 4.2s ease-in-out infinite;
+}
+
+.wmh-reveal-stagger {
+  --delay: 0ms;
+  --duration: 620ms;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  filter: blur(8px);
+  animation: wmh-reveal-up var(--duration) cubic-bezier(0.22, 1, 0.36, 1) var(--delay)
+    both;
+}
+
+@keyframes wmh-aurora-shift {
+  0% {
+    background-position: 0% 35%;
+  }
+  50% {
+    background-position: 100% 65%;
+  }
+  100% {
+    background-position: 0% 35%;
+  }
+}
+
+@keyframes wmh-scan-sweep {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes wmh-pulse-glow {
+  0% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.12;
+    transform: scale(1);
+  }
+}
+
+@keyframes wmh-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wmh-hero-enter,
+  .wmh-hero-enter2,
+  .wmh-hero-enter3 {
+    animation: none;
+  }
+  .wmh-hero-aurora {
+    animation: none;
+  }
+  .wmh-hero-scan,
+  .wmh-hero-pulse,
+  .wmh-reveal-stagger {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.wmh-img {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  max-width: 100%;
+  height: auto;
+}
+
+.wmh-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+}
+
+/* Carousel (no-JS, radio driven) */
+.wmh-carousel {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.wmh-carousel-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wmh-carousel-viewport {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(180deg, rgba(32, 38, 50, 0.9), rgba(18, 22, 30, 0.95)),
+    radial-gradient(circle at 50% 50%, rgba(235, 240, 248, 0.18), transparent 65%);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  aspect-ratio: 16 / 10;
+  max-height: 560px;
+}
+
+.wmh-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.wmh-carousel-slide {
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.wmh-carousel-slide a {
+  display: block;
+  height: 100%;
+}
+
+.wmh-carousel-slide img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Translate track based on which radio is checked (support up to 12) */
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(1):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(0%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(2):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-100%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(3):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-200%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(4):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-300%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(5):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-400%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(6):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-500%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(7):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-600%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(8):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-700%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(9):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-800%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(10):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-900%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(11):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-1000%);
+}
+.wmh-carousel > .wmh-carousel-radio:nth-of-type(12):checked ~ .wmh-carousel-viewport .wmh-carousel-track {
+  transform: translateX(-1100%);
+}
+
+.wmh-carousel-thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .wmh-carousel-thumbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.wmh-carousel-thumb {
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.wmh-carousel-thumb:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.wmh-carousel-thumb img {
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wmh-carousel-track {
+    transition: none;
+  }
+}
+
+.wmh-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wmh-table td,
+.wmh-table th {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.6rem 0.75rem;
+}
+
+/* Weebly forms (Kontakt): ensure inputs are visible on dark UI */
+.wmh-content input[type="text"],
+.wmh-content input[type="email"],
+.wmh-content input[type="tel"],
+.wmh-content input[type="date"],
+.wmh-content input[type="number"],
+.wmh-content textarea,
+.wmh-content select {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.75rem 0.9rem;
+  color: #fff;
+  outline: none;
+}
+
+.wmh-content input::placeholder,
+.wmh-content textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.wmh-content input:focus,
+.wmh-content textarea:focus,
+.wmh-content select:focus {
+  border-color: rgba(31, 134, 255, 0.55);
+  box-shadow: 0 0 0 4px rgba(31, 134, 255, 0.18);
+}
+
+.wmh-content label,
+.wmh-content .wsite-form-label {
+  display: inline-block;
+  margin: 0 0 0.35rem 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 600;
+}
+
+.wmh-content .wsite-form-field {
+  margin-bottom: 0.9rem;
+}
+
+.wmh-content .wsite-form-input-container {
+  width: 100%;
+}
+
+.wmh-content button,
+.wmh-content input[type="submit"] {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.10);
+  color: #fff;
+  padding: 0.7rem 1.1rem;
+  font-weight: 700;
+}
+
+.wmh-content button:hover,
+.wmh-content input[type="submit"]:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.wmh-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 800;
+}
+.wmh-submit:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.wmh-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.wmh-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  animation: wmh-shimmer 1.25s ease-in-out infinite;
+}
+
+@keyframes wmh-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
