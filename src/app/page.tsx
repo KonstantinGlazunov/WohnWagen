@@ -206,7 +206,10 @@ export default async function Home() {
                     <p className="mt-2 text-base font-semibold text-white">{item.value}</p>
                   </div>
                 ))}
-                <Button href="/kontakt.html" className="mt-4 w-full justify-center bg-cyan-500 text-white hover:bg-cyan-400">
+                <Button
+                  href="/kontakt.html"
+                  className="mt-4 w-full justify-center border border-cyan-300/30 bg-slate-50 text-slate-950 shadow-[0_18px_50px_rgba(8,15,30,0.35)] hover:bg-white"
+                >
                   Anfrage senden
                 </Button>
               </div>
